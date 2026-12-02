@@ -69,6 +69,7 @@ var RFC_1918_RANGES = /(^127\.0\.0\.1)|(^10\.)|(^172\.1[6-9]\.)|(^172\.2[0-9]\.)
  * @param {String} ipAddress
  * 
  * @return {Boolean}
+ * @throws {scopes.svyExceptions.IllegalArgumentException} When the IP address is empty or a malformed IPv4 address
  * 
  * @see http://en.wikipedia.org/wiki/Private_network
  * 
@@ -77,6 +78,9 @@ var RFC_1918_RANGES = /(^127\.0\.0\.1)|(^10\.)|(^172\.1[6-9]\.)|(^172\.2[0-9]\.)
 function isInternalIPAddress(ipAddress){
 	if (!ipAddress) {
 		throw new scopes.svyExceptions.IllegalArgumentException('IP Address is required');
+	}
+	if (ipAddress.indexOf(':') === -1 && !/^((25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(25[0-5]|2[0-4]\d|1?\d?\d)$/.test(ipAddress)) {
+		throw new scopes.svyExceptions.IllegalArgumentException('Invalid IPv4 address: ' + ipAddress);
 	}
 	return RFC_1918_RANGES.test(ipAddress);
 }
