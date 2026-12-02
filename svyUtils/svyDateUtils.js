@@ -1821,7 +1821,7 @@ function createDateFromOADate(oaDate) {
 	var dec = oaDate - Math.floor(oaDate);
 
 	if (oaDate < 0 && dec) {
-		oaDate = Math.floor(oaDate) - dec;
+		oaDate = 2 * Math.ceil(oaDate) - oaDate;
 	}
 
 	return new Date(oaDate * msPerDay + +epoch);
