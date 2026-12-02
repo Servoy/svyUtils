@@ -173,7 +173,7 @@ function areObjectsEqual(o1, o2) {
 				return o1.toString() == o2.toString();
 			} else if (o1 instanceof JSDataSet) {
 				if (! (o2 instanceof JSDataSet)) return false;
-				if (o1.getMaxRowIndex() == o2.getMaxRowIndex) {
+				if (o1.getMaxRowIndex() == o2.getMaxRowIndex()) {
 					for (var i = 1; i <= o1.getMaxRowIndex(); i++) {
 						if (!areObjectsEqual(o1.getRowAsArray(i), o2.getRowAsArray(i))) {
 							return false;
