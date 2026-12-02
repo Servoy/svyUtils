@@ -1262,27 +1262,29 @@ function DateTime(date) {
 	 * @return {DateTime}
 	 */
 	this.addUnits = function(unit, amount) {
-		if (!amount) throw new scopes.svyExceptions.IllegalArgumentException('amount cannot be null/undefined');
+		if (amount === null || amount === undefined) throw new scopes.svyExceptions.IllegalArgumentException('amount cannot be null/undefined');
 		if (!unit) throw new scopes.svyExceptions.IllegalArgumentException('units cannot be null/undefined');
+		var newDate = new Date(this.date.valueOf());
 		switch (unit) {
 		case UNITS.HOUR:
-			date.setHours(this.date.getHours() + amount);
+			newDate.setHours(newDate.getHours() + amount);
 			break;
 		case UNITS.DAY:
-			date.setDate(this.date.getDate() + amount);
+			newDate.setDate(newDate.getDate() + amount);
 			break;
 		case UNITS.WEEK:
-			date.setDate(this.date.getDate() + (amount * 7));
+			newDate.setDate(newDate.getDate() + (amount * 7));
 			break;
 		case UNITS.MONTH:
-			date.setMonth(this.date.getMonth() + amount);
+			newDate.setMonth(newDate.getMonth() + amount);
 			break;
 		case UNITS.YEAR:
-			date.setFullYear(this.date.getFullYear() + amount);
+			newDate.setFullYear(newDate.getFullYear() + amount);
 			break;
 		default:
 			throw new scopes.svyExceptions.IllegalArgumentException('Unsupported value for units');
 		}
+		this.date = newDate;
 		return this;
 	}
 
