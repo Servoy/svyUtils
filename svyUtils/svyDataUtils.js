@@ -1696,7 +1696,7 @@ function parseCSV(csvText, config, dataRowCallback) {
 	}
 
 	// Newline must be valid: \r, \n, or \r\n
-	if (newline != '\n' && newline != '\r' && newline != '\r\n')
+	if (newline && newline != '\n' && newline != '\r' && newline != '\r\n')
 		newline = '\n';
 
 	// We're gonna need these at the Parser scope
@@ -1792,7 +1792,7 @@ function parseCSV(csvText, config, dataRowCallback) {
 
 					if (quoteSearch === inputLen - 1) {
 						// Closing quote at EOF
-						var value = input.substring(cursor, quoteSearch).replace(/''/g, qualifier);
+						var value = input.substring(cursor, quoteSearch).split(qualifier + qualifier).join(qualifier);
 						return finish(value);
 					}
 
@@ -1804,7 +1804,7 @@ function parseCSV(csvText, config, dataRowCallback) {
 
 					if (input[quoteSearch + 1] == delim) {
 						// Closing quote followed by delimiter
-						row.push(input.substring(cursor, quoteSearch).replace(/''/g, qualifier));
+						row.push(input.substring(cursor, quoteSearch).split(qualifier + qualifier).join(qualifier));
 						cursor = quoteSearch + 1 + delimLen;
 						nextDelim = input.indexOf(delim, cursor);
 						nextNewline = input.indexOf(newline, cursor);
@@ -1813,7 +1813,7 @@ function parseCSV(csvText, config, dataRowCallback) {
 
 					if (input.substr(quoteSearch + 1, newlineLen) === newline) {
 						// Closing quote followed by newline
-						row.push(input.substring(cursor, quoteSearch).replace(/''/g, qualifier));
+						row.push(input.substring(cursor, quoteSearch).split(qualifier + qualifier).join(qualifier));
 						saveRow(quoteSearch + 1 + newlineLen);
 						nextDelim = input.indexOf(delim, cursor); // because we may have skipped the nextDelim in the quoted field
 
@@ -1859,7 +1859,7 @@ function parseCSV(csvText, config, dataRowCallback) {
 			break;
 		}
 
-		return finish();
+		return finish(input.substr(cursor));
 
 		/**
 		 * @param {Object} rowToPush
