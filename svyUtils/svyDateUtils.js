@@ -641,7 +641,7 @@ function getDateDifference(start, end) {
 function getDateFormat(style, locale) {
 	/** @type {Number} */
 	var jStyle;
-	if (!style) {
+	if (style === undefined || style === null) {
 		jStyle = DATE_FORMAT.MEDIUM;
 	} else {
 		jStyle = style;
@@ -936,7 +936,7 @@ function getShortWeekdayNames(locale) {
 function getTimeFormat(style, locale) {
 	/** @type {Number} */
 	var jStyle;
-	if (!style) {
+	if (style === undefined || style === null) {
 		jStyle = DATE_FORMAT.MEDIUM;
 	} else {
 		jStyle = style;
