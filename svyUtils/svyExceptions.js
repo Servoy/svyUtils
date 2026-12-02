@@ -54,6 +54,7 @@ var log = application.getLogger('com.servoy.extensions.utils.svyExceptions');
 function SvyException(errorMessage) {
 	if (!(this instanceof SvyException)) {
 		log.error.log('SvyException subclass called without the \'new\' keyword')
+		return new SvyException(errorMessage)
 	}
 	this.message = errorMessage.substr(0,5) === 'i18n:' ? i18n.getI18NMessage(errorMessage) : errorMessage
 	this.name = this.constructor['name']
