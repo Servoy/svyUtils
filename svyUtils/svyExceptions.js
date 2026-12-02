@@ -142,7 +142,7 @@ function AbstractMethodInvocationException(errorMessage) {
 		}
 		var stack = ex.stack.split('\n', 2)
 		if (stack.length > 1) {
-			errorMessage = 'Abstract method ' + stack[1].slice(stack[1].lastIndexOf('(') + 1, -2) + ' is not implemented'
+			errorMessage = 'Abstract method ' + stack[1].slice(stack[1].lastIndexOf('(') + 1, -1) + ' is not implemented'
 		}
 	}
 
