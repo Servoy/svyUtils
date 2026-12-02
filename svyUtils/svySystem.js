@@ -315,7 +315,32 @@ function getClientId() {
  * 
  * @properties={typeid:35,uuid:"EE2F825B-3B91-407D-B3EF-AC686FD0451B",variableType:-4}
  */
-var javaVersionParseRegex = /^\d+\.(\d+)\.(\d+)_(\d+).*$/gm;
+var javaVersionParseRegex = /^(?:1\.(\d+)\.(\d+)_(\d+)|(\d+)(?:\.(\d+))?(?:\.(\d+))?)/;
+
+/**
+ * Parses a java.version string into [major, minor, update].
+ * Java 8 style (1.8.0_45) gives [8, 0, 45]. Java 9+ style (17.0.9+9, 21, 25-ea) gives [feature, interim, update], a missing part is 0.
+ * Throws an Error when the string is not a version.
+ *
+ * @private
+ *
+ * @param {String} versionString
+ *
+ * @return {Array<Number>}
+ *
+ * @properties={typeid:24,uuid:"D16CA898-666B-45A0-8CD3-5673CE7D4932"}
+ */
+function parseJavaVersion(versionString) {
+	/** @type {Array<String>} */
+	var match = javaVersionParseRegex.exec(versionString);
+	if (!match) {
+		throw new Error('Cannot parse java.version: ' + versionString);
+	}
+	if (match[1]) {
+		return [parseInt(match[1], 10), parseInt(match[2], 10), parseInt(match[3], 10)];
+	}
+	return [parseInt(match[4], 10), match[5] ? parseInt(match[5], 10) : 0, match[6] ? parseInt(match[6], 10) : 0];
+}
 
 /**
  * Returns 8.0 when running Java 8 (java.version=1.8.1_45-ea)
@@ -327,10 +352,7 @@ var javaVersionParseRegex = /^\d+\.(\d+)\.(\d+)_(\d+).*$/gm;
  * @properties={typeid:24,uuid:"47D1C559-29D0-4518-B56D-9A353EC08886"}
  */
 function getJavaMajorVersion() {
-	/** @type {String} */
-	var val = javaVersionParseRegex.exec(java.lang.System.getProperty('java.version'))[1];
-	javaVersionParseRegex.lastIndex = 0;
-	return parseInt(val);
+	return parseJavaVersion(java.lang.System.getProperty('java.version'))[0];
 }
 
 /**
@@ -343,10 +365,7 @@ function getJavaMajorVersion() {
  * @properties={typeid:24,uuid:"E6BE2E46-6F33-4640-8540-A2706931DAB1"}
  */
 function getJavaMinorVersion() {
-	/** @type {String} */
-	var val = javaVersionParseRegex.exec(java.lang.System.getProperty('java.version'))[2];
-	javaVersionParseRegex.lastIndex = 0;
-	return parseInt(val);
+	return parseJavaVersion(java.lang.System.getProperty('java.version'))[1];
 }
 
 /**
@@ -359,10 +378,7 @@ function getJavaMinorVersion() {
  * @properties={typeid:24,uuid:"BAB91917-C4BD-4AB0-8510-1C6019F20145"}
  */
 function getJavaUpdateVersion() {
-	/**@type {String}*/
-	var val = javaVersionParseRegex.exec(java.lang.System.getProperty('java.version'))[3];
-	javaVersionParseRegex.lastIndex = 0;
-	return parseInt(val);
+	return parseJavaVersion(java.lang.System.getProperty('java.version'))[2];
 }
 
 /**
