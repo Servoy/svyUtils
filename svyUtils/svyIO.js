@@ -677,7 +677,7 @@ function humanizeFileSize(size, numberOfDigits) {
 	} else if (size >= 1024) {
 		return utils.numberFormat(size / 1024, numberOfDigits) + ' kB';		
 	} else {
-		return size + 'bytes';
+		return size + ' bytes';
 	}
 }
 
