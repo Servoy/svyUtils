@@ -419,12 +419,10 @@ function SendMailException(errorMessage) {
 function getRemoteIPAddress() {
 	try {
 		var url = 'http://checkip.amazonaws.com';
-		var connection = new java.net.URL(url);
-		var data = connection.openConnection();
-		var reader = new java.io.BufferedReader(new java.io.InputStreamReader(data.getInputStream()));
+		var reader = new java.io.BufferedReader(new java.io.InputStreamReader(new java.net.URL(url).openStream()));
 		return reader.readLine();
 	} catch(e) {
-		throw new scopes.svyExceptions.SvyException('Cannot get remote ip address, check internet connection');
+		throw new scopes.svyExceptions.SvyException('Cannot get remote ip address, check internet connection: ' + e);
 	}
 }
 /**
